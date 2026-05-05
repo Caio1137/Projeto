@@ -1,9 +1,3 @@
-# meu-projeto-ci
-
-Meu primeiro pipeline de CI.
-
-Este projeto foi criado para a atividade pratica de Build, Automacao e Integracao Continua. A pipeline usa GitHub Actions para instalar dependencias e executar os testes automaticamente a cada `push` ou `pull_request` na branch `main`.
-
 ## Arquivos principais
 
 - `hello.js`: funcao principal de saudacao.
@@ -12,6 +6,16 @@ Este projeto foi criado para a atividade pratica de Build, Automacao e Integraca
 - `.github/workflows/ci.yml`: configuracao do GitHub Actions.
 
 ## Como executar localmente
+
+No PowerShell do Windows:
+
+```powershell
+cd C:\Users\caio.marques\Desktop\Gerencias_de_Software\Projeto
+npm.cmd install
+npm.cmd test
+```
+
+No GitHub Actions, Linux, macOS ou Prompt de Comando:
 
 ```bash
 npm install
