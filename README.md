@@ -27,3 +27,6 @@ O workflow configurado executa:
 3. Instalacao de dependencias.
 4. Execucao dos testes com `npm test`.
 
+## Entrega
+
+O documento com evidencias de falha e sucesso da pipeline esta em `docs/Documento_Entrega.pdf`.

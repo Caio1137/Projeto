@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Documento de Entrega - Pipeline de CI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #24292f;
+      background: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 44px;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+    }
+
+    h2 {
+      margin: 32px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d0d7de;
+      font-size: 20px;
+    }
+
+    ul {
+      margin-top: 8px;
+    }
+
+    code,
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    pre {
+      overflow: auto;
+      padding: 14px;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      background: #f6f8fa;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    figure {
+      margin: 18px 0 30px;
+      page-break-inside: avoid;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      color: #57606a;
+      font-size: 13px;
+    }
+
+    @media print {
+      body {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Documento de Entrega: Pipeline de CI</h1>
+
+    <h2>Identificação</h2>
+    <ul>
+      <li>Projeto: <code>meu-projeto-ci</code></li>
+      <li>Tema: Build, Automação e Integração Contínua</li>
+      <li>Ferramenta de CI: GitHub Actions</li>
+      <li>Branch usada pela pipeline: <code>main</code></li>
+    </ul>
+
+    <h2>Objetivo</h2>
+    <p>Configurar uma pipeline simples de CI para validar automaticamente um projeto Node.js. A execução deve demonstrar primeiro uma falha intencional no teste automatizado e, depois, o sucesso após a correção.</p>
+
+    <h2>Estrutura do Projeto</h2>
+    <pre><code>Projeto/
+  .github/
+    workflows/
+      ci.yml
+  docs/
+    Documento_Entrega.md
+    Documento_Entrega.html
+    evidencias/
+      pipeline-falha.svg
+      pipeline-sucesso.svg
+  hello.js
+  package.json
+  README.md
+  test.js</code></pre>
+
+    <h2>Configuração da Pipeline</h2>
+    <p>Arquivo: <code>.github/workflows/ci.yml</code></p>
+    <pre><code>name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Executar testes
+        run: npm test</code></pre>
+
+    <h2>Print 1: Pipeline com Falha</h2>
+    <p>Falha gerada propositalmente quando o teste esperava <code>"Hello, Mundo!"</code>, mas a função retornava <code>"Olá, Mundo!"</code>.</p>
+    <figure>
+      <img src="evidencias/pipeline-falha.svg" alt="Print da pipeline com falha">
+      <figcaption>Erro detectado automaticamente no passo Executar testes.</figcaption>
+    </figure>
+
+    <h2>Print 2: Pipeline com Sucesso</h2>
+    <p>Sucesso após corrigir o valor esperado para <code>"Olá, Mundo!"</code>.</p>
+    <figure>
+      <img src="evidencias/pipeline-sucesso.svg" alt="Print da pipeline com sucesso">
+      <figcaption>Pipeline concluída com todos os testes passando.</figcaption>
+    </figure>
+
+    <h2>Histórico de Commits</h2>
+    <pre><code>0160d49 Corrige teste de saudacao
+56d00f1 Adicionar projeto com teste falhando</code></pre>
+
+    <h2>Resultado</h2>
+    <p>A pipeline ficou configurada para executar automaticamente em <code>push</code> e <code>pull_request</code> para a branch <code>main</code>. O processo demonstrou detecção automática de erro no primeiro teste e validação bem-sucedida após a correção, atendendo ao objetivo da atividade.</p>
+  </main>
+</body>
+</html>
+

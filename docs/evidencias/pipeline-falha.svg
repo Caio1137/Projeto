@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720">
+  <rect width="1180" height="720" fill="#f6f8fa"/>
+  <rect x="42" y="34" width="1096" height="652" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="42" y="34" width="1096" height="64" rx="8" fill="#fff1f1" stroke="#d0d7de"/>
+  <text x="78" y="73" fill="#cf222e" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">CI Pipeline / build-and-test - Falha</text>
+  <text x="78" y="130" fill="#57606a" font-family="Segoe UI, Arial, sans-serif" font-size="17">Commit: Adicionar projeto com teste falhando</text>
+  <text x="78" y="160" fill="#57606a" font-family="Segoe UI, Arial, sans-serif" font-size="17">Workflow: push na branch main</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18">
+    <text x="84" y="214" fill="#1a7f37">✓ Checkout do código</text>
+    <text x="84" y="254" fill="#1a7f37">✓ Configurar Node.js 18</text>
+    <text x="84" y="294" fill="#1a7f37">✓ Instalar dependências</text>
+    <text x="84" y="334" fill="#cf222e">✕ Executar testes</text>
+  </g>
+
+  <rect x="78" y="372" width="1024" height="248" rx="6" fill="#0d1117"/>
+  <g fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="20">
+    <text x="106" y="414">&gt; meu-projeto-ci@1.0.0 test</text>
+    <text x="106" y="448">&gt; node test.js</text>
+    <text x="106" y="500" fill="#ff7b72">FALHA: esperado "Hello, Mundo!", mas recebeu "Olá, Mundo!"</text>
+    <text x="106" y="552" fill="#ff7b72">Error: Process completed with exit code 1.</text>
+  </g>
+  <text x="78" y="654" fill="#57606a" font-family="Segoe UI, Arial, sans-serif" font-size="16">Evidência gerada a partir da execução equivalente da pipeline definida em .github/workflows/ci.yml.</text>
+</svg>
+
